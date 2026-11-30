@@ -1,159 +1,16 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex,nofollow">
-<title>אחיה בן הרוש | הדף סגור כרגע</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<style>
-  @font-face{
-    font-family:'CanvaBody';
-    src:url('../fonts/canva-body.woff') format('woff');
-    font-weight:400;font-style:normal;font-display:swap;
-  }
-  @font-face{
-    font-family:'CanvaBold';
-    src:url('../fonts/canva-bold.woff') format('woff');
-    font-weight:700;font-style:normal;font-display:swap;
-  }
-  :root{
-    --font-body:'CanvaBody','Heebo',sans-serif;
-    --font-bold:'CanvaBold','Heebo',sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html,body{height:100%;}
-  body{
-    font-family:var(--font-bold);
-    direction:rtl;
-    color:#fff;
-    background:#04060f;
-    -webkit-font-smoothing:antialiased;
-    min-height:100dvh;
-  }
-
-  .page{
-    position:relative;
-    min-height:100dvh;
-    overflow:hidden;
-    background:
-      radial-gradient(120% 85% at 50% 8%, #2f63e2 0%, #1c43bd 26%, #102a86 48%, #071343 72%, #04060f 100%);
-    display:flex;
-    flex-direction:column;
-    padding:clamp(28px,6vw,56px) clamp(22px,6vw,64px) clamp(26px,5vw,52px);
-  }
-
-  /* halftone dots on the whole page */
-  .page::before{
-    content:"";
-    position:absolute;inset:0;
-    background-image:radial-gradient(rgba(255,255,255,.16) 1.3px, transparent 1.4px);
-    background-size:13px 13px;
-    opacity:.55;
-    pointer-events:none;
-  }
-
-  /* denser dot block, top-left corner */
-  .corner-dots{
-    position:absolute;
-    top:clamp(18px,4vw,42px);
-    left:clamp(10px,3vw,34px);
-    width:clamp(150px,26vw,250px);
-    height:clamp(230px,40vw,400px);
-    background-image:radial-gradient(rgba(255,255,255,.5) 2.4px, transparent 2.6px);
-    background-size:29px 29px;
-    -webkit-mask-image:linear-gradient(200deg,#000 25%,transparent 85%);
-    mask-image:linear-gradient(200deg,#000 25%,transparent 85%);
-    pointer-events:none;
-  }
-
-  .content{position:relative;z-index:2;display:flex;flex-direction:column;flex:1;}
-
-  /* ---- logo ---- */
-  .brand{text-align:center;margin-top:clamp(30px,7vw,60px);}
-  .brand img{
-    width:clamp(160px,30vw,250px);
-    height:auto;
-    margin:0 auto;
-    display:block;
-  }
-
-  /* ---- text ---- */
-  .headline{
-    text-align:center;
-    font-size:clamp(40px,10.5vw,74px);
-    font-weight:900;
-    line-height:1.1;
-    margin-top:clamp(38px,9vw,74px);
-  }
-  .body{
-    text-align:center;
-    margin-top:clamp(30px,7vw,58px);
-    font-size:clamp(20px,4.6vw,32px);
-    font-weight:700;
-    line-height:1.45;
-  }
-  .body p + p{margin-top:clamp(24px,5.5vw,44px);}
-
-  /* ---- bottom ---- */
-  .bottom{
-    margin-top:auto;
-    padding-top:clamp(46px,10vw,90px);
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-    flex-direction:row-reverse;
-    gap:20px;
-  }
-  .chevrons{
-    width:clamp(96px,20vw,165px);
-    height:auto;
-    flex:none;
-    opacity:.95;
-  }
-  .tagline{
-    text-align:right;
-    font-size:clamp(22px,5.2vw,38px);
-    font-weight:900;
-    line-height:1.28;
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התוכנית של אחיה בן הרוש | קישורים</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://links.achya-ben-harush.com/">
+<meta http-equiv="refresh" content="0; url=https://links.achya-ben-harush.com/">
+<script>location.replace("https://links.achya-ben-harush.com/" + location.search);</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#072132;color:#fff;font-family:Heebo,system-ui,sans-serif}a{color:#fff}</style>
 </head>
 <body>
-
-<div class="page">
-  <div class="corner-dots"></div>
-
-  <div class="content">
-
-    <div class="brand">
-      <img src="../assets/tomato-white.png" alt="התוכנית של אחיה בן הרוש">
-    </div>
-
-    <h1 class="headline">שלום וברוך הבא!</h1>
-
-    <div class="body">
-      <p>יש כרגע עומס פניות לתוכנית,<br>ולכן הדף נחיתה סגור כרגע.</p>
-      <p>בהמשך נפתח אותו שוב מחדש!</p>
-    </div>
-
-    <div class="bottom">
-      <svg class="chevrons" viewBox="0 0 150 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M6 84 75 14l69 70v34L75 48 6 118Z" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M6 128 75 58l69 70v34L75 92 6 162Z" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M6 172 75 102l69 70v34L75 136 6 206Z" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
-      </svg>
-
-      <div class="tagline">
-        שליטה פיזית.<br>
-        שליטה מנטלית.
-      </div>
-    </div>
-
-  </div>
-</div>
-
+<p><a href="https://links.achya-ben-harush.com/">להמשך לדף הקישורים של התוכנית</a></p>
 </body>
 </html>
