@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מדיניות פרטיות | התוכנית של אחיה בן הרוש</title>
 <meta name="description" content="מדיניות הפרטיות של דף הקישורים.">
@@ -14,12 +16,13 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="styles.css">
+<meta name="ga-id" content="G-F7NV2RNJR5">
 <script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <main id="main" class="legal">
-  <a class="back" href="./">חזרה לדף הקישורים</a>
+  <a class="back" href="/">חזרה לדף הקישורים</a>
   <h1>מדיניות פרטיות</h1>
   <p>עודכן לאחרונה: נובמבר 2026</p>
 
@@ -27,17 +30,37 @@
   <p>אחיה בן הרוש, עוסק מורשה 324879485, ידידיה 506, מעלה מכמש. בכל נושא של פרטיות פונים לאיתי: <bdi dir="ltr">055-910-3387</bdi> או במייל <a href="mailto:achya.ben.harush@gmail.com">achya.ben.harush@gmail.com</a>.</p>
 
   <h2>מה הדף אוסף</h2>
-  <p>הדף לא מבקש פרטים, אין בו טופס, ואין בו עוגיות או כלי מדידה ופרסום. שירות האחסון של האתר, Cloudflare, רושם באופן אוטומטי פרטים טכניים על הגלישה, כמו כתובת IP וסוג הדפדפן, כדי שהאתר יעבוד ויהיה מאובטח. Cloudflare פועל גם מחוץ לישראל.</p>
+  <p>הדף לא מבקש פרטים ואין בו טופס. שירות האחסון של האתר, GitHub Pages (של חברת Microsoft), רושם באופן אוטומטי פרטים טכניים על הגלישה, כמו כתובת IP וסוג הדפדפן, כדי שהאתר יעבוד ויהיה מאובטח. מי שנכנס דרך הכתובת הישנה links.achya-ben-harush.com מועבר לכאן דרך Cloudflare, שרושם פרטים טכניים דומים. שני השירותים פועלים גם מחוץ לישראל.</p>
+  <p>אם הסכמתם לכך בהודעה שבתחתית הדף, נמדוד גם את הגלישה בעזרת Google Analytics (ראו בהמשך). אם לא הסכמתם, הדף לא פונה לגוגל בכלל.</p>
+
+  <h2 id="cookies">מדידה ועוגיות</h2>
+  <p><strong>למה:</strong> כדי לדעת כמה אנשים נכנסים לדף, מאיזו רשת או קישור הגיעו, ועל אילו רשתות לוחצים, וכך לשפר את הדף ואת התוכן.</p>
+  <p><strong>מה נאסף:</strong> מזהה אקראי שנשמר בדפדפן (כדי לדעת אם חזרתם לדף שוב), הדפים שנצפו, הכפתורים והקישורים שנלחצו, כמה זמן שהיתם בדף ועד כמה גללתם, מאיפה הגעתם לדף, סוג המכשיר והדפדפן, שפה, ומיקום כללי (מדינה ועיר) שגוגל מסיקה מכתובת ה-IP. לא נאספים שם, טלפון או מייל, והמידע לא משמש אותנו לפרסום מותאם אישית.</p>
+  <p><strong>למי זה עובר:</strong> המידע נשלח ל-Google, ששומרת אותו בשרתים שלה, גם מחוץ לישראל (בעיקר בארצות הברית). הנתונים המפורטים נשמרים ב-Google Analytics עד 14 חודשים, ואז נמחקים. <a href="https://policies.google.com/privacy?hl=iw" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות של Google</a>.</p>
+  <p><strong>זו בחירה שלכם:</strong> אין חובה להסכים, והדף עובד בדיוק אותו דבר גם בלי הסכמה. אפשר לשנות את הבחירה בכל רגע בכפתור "הגדרות עוגיות" בתחתית הדף. כשמבטלים הסכמה, העוגיות של גוגל נמחקות מהדפדפן.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="טבלת עוגיות"><table>
+    <thead><tr><th>שם</th><th>של מי</th><th>סוג</th><th>למה</th><th>כמה זמן</th></tr></thead>
+    <tbody>
+      <tr><td><bdi dir="ltr">cc-consent-v1</bdi></td><td>הדף שלנו (נשמר בדפדפן)</td><td>הכרחי</td><td>לזכור אם הסכמתם למדידה או לא</td><td>עד שמוחקים את נתוני הדפדפן</td></tr>
+      <tr><td><bdi dir="ltr">_ga</bdi></td><td>Google Analytics</td><td>מדידה, רק בהסכמה</td><td>להבחין בין מבקרים שונים</td><td>עד שנתיים</td></tr>
+      <tr><td><bdi dir="ltr">_ga_…</bdi></td><td>Google Analytics</td><td>מדידה, רק בהסכמה</td><td>לשמור את מצב הביקור</td><td>עד שנתיים</td></tr>
+    </tbody>
+  </table></div>
 
   <h2>כשלוחצים על קישור לרשת חברתית</h2>
   <p>הקישורים מעבירים לאינסטגרם, טיקטוק, יוטיוב, וואטסאפ, פייסבוק ו-Threads. מרגע המעבר חלה מדיניות הפרטיות של הרשת שאליה עברתם, ולא של הדף הזה.</p>
 
   <h2>הזכויות שלכם</h2>
   <p>בכל שאלה על המידע שלכם, אפשר לפנות לאיתי בפרטים שלמעלה.</p>
+  <p>המידע שנאסף במדידה לא מקושר לשם או לטלפון שלכם, ולכן בדרך כלל אי אפשר לאתר אותו לפי פנייה. כדי שלא ייאסף מידע כזה בכלל, אפשר לבחור "לא מסכים" ב"הגדרות עוגיות".</p>
 </main>
 <footer>
   <p>אחיה בן הרוש, עוסק מורשה 324879485, ידידיה 506, מעלה מכמש</p>
-  <nav aria-label="מידע משפטי"><a href="privacy">מדיניות פרטיות</a><a href="accessibility">הצהרת נגישות</a></nav>
+  <nav aria-label="מידע משפטי"><a href="privacy">מדיניות פרטיות</a><a href="accessibility">הצהרת נגישות</a><button type="button" class="cc-open" data-cc="open">הגדרות עוגיות</button></nav>
 </footer>
+<div id="cc-banner" class="cc" role="region" aria-label="הסכמה לעוגיות" hidden>
+  <p>נשמח למדוד בעזרת Google Analytics כמה אנשים נכנסים לדף ועל איזו רשת לוחצים. זה שומר עוגיות בדפדפן ושולח לגוגל מידע טכני על הגלישה. אפשר לסרב, והדף יעבוד בדיוק אותו דבר. <a href="privacy#cookies">פרטים במדיניות הפרטיות</a></p>
+  <div class="cc-actions"><button type="button" data-cc="accept">מסכים</button><button type="button" data-cc="reject">לא מסכים</button></div>
+</div>
 </body>
 </html>

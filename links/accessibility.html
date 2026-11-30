@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הצהרת נגישות | התוכנית של אחיה בן הרוש</title>
 <meta name="description" content="הצהרת הנגישות של דף הקישורים.">
@@ -14,12 +16,13 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="styles.css">
+<meta name="ga-id" content="G-F7NV2RNJR5">
 <script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <main id="main" class="legal">
-  <a class="back" href="./">חזרה לדף הקישורים</a>
+  <a class="back" href="/">חזרה לדף הקישורים</a>
   <h1>הצהרת נגישות</h1>
   <p>עודכן לאחרונה: נובמבר 2026</p>
 
@@ -42,7 +45,11 @@
 </main>
 <footer>
   <p>אחיה בן הרוש, עוסק מורשה 324879485, ידידיה 506, מעלה מכמש</p>
-  <nav aria-label="מידע משפטי"><a href="privacy">מדיניות פרטיות</a><a href="accessibility">הצהרת נגישות</a></nav>
+  <nav aria-label="מידע משפטי"><a href="privacy">מדיניות פרטיות</a><a href="accessibility">הצהרת נגישות</a><button type="button" class="cc-open" data-cc="open">הגדרות עוגיות</button></nav>
 </footer>
+<div id="cc-banner" class="cc" role="region" aria-label="הסכמה לעוגיות" hidden>
+  <p>נשמח למדוד בעזרת Google Analytics כמה אנשים נכנסים לדף ועל איזו רשת לוחצים. זה שומר עוגיות בדפדפן ושולח לגוגל מידע טכני על הגלישה. אפשר לסרב, והדף יעבוד בדיוק אותו דבר. <a href="privacy#cookies">פרטים במדיניות הפרטיות</a></p>
+  <div class="cc-actions"><button type="button" data-cc="accept">מסכים</button><button type="button" data-cc="reject">לא מסכים</button></div>
+</div>
 </body>
 </html>
