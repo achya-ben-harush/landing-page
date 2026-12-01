@@ -1,3 +1,21 @@
+// Per-network registration (registration.openFor in config.json): visitors who came through e.g. /tt (utm_source=tiktok)
+// see "registration open" and the button to Fireberry; everyone else sees "closed". The utm_ tags go on to Fireberry.
+(function () {
+  "use strict";
+  var meta = document.querySelector('meta[name="reg-open-for"]');
+  if (!meta) return;
+  var params = new URLSearchParams(location.search);
+  var source = (params.get("utm_source") || "").toLowerCase();
+  if (meta.content.split(",").indexOf(source) < 0) return;
+  [].forEach.call(document.querySelectorAll("[data-reg]"), function (el) { el.hidden = el.getAttribute("data-reg") !== "open"; });
+  var cta = document.querySelector(".cta");
+  if (cta) {
+    var url = new URL(cta.href);
+    params.forEach(function (v, k) { if (/^utm_/.test(k)) url.searchParams.set(k, v); });
+    cta.href = url.toString();
+  }
+})();
+
 // Google Analytics, only after the visitor agrees (no Google request before that).
 (function () {
   "use strict";

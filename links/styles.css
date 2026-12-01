@@ -58,6 +58,8 @@ h1{margin:0;overflow:hidden;padding-bottom:.08em;font-family:var(--display);font
 @media (hover:hover){.cta:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 3px var(--white),0 16px 40px rgba(10,91,219,.75)}}
 .cta:focus-visible{outline:3px solid var(--white);outline-offset:4px}
 .cta:active{transform:scale(.97)}
+.reg{display:contents}
+.reg[hidden]{display:none}
 
 /* ---------- links as flyer cards ---------- */
 .follow{margin-top:var(--s7)}
