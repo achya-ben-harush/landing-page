@@ -1,3 +1,16 @@
+// Links between the home page and /tools (data-keep) carry the ?utm_... tags along, so someone who came from
+// a network that is open for registration still sees "open" when they come back from the games page.
+(function () {
+  "use strict";
+  var params = new URLSearchParams(location.search), keep = new URLSearchParams();
+  params.forEach(function (v, k) { if (/^utm_/.test(k)) keep.set(k, v); });
+  var q = keep.toString();
+  if (!q) return;
+  [].forEach.call(document.querySelectorAll("a[data-keep]"), function (a) {
+    a.href = a.getAttribute("href").split("?")[0] + "?" + q;
+  });
+})();
+
 // Per-network registration (registration.openFor in config.json): visitors who came through e.g. /tt (utm_source=tiktok)
 // see "registration open" and the button to Fireberry; everyone else sees "closed". The utm_ tags go on to Fireberry.
 (function () {
@@ -77,6 +90,9 @@
     // which network people tap
     var link = e.target.closest("a.link[data-net]");
     if (link) { gtag("event", "network_click", { network: link.getAttribute("data-net"), link_url: link.href }); return; }
+    // which game or tool people open (on /tools)
+    var tool = e.target.closest("a[data-tool]");
+    if (tool) { gtag("event", "tool_click", { tool: tool.getAttribute("data-tool"), link_url: tool.href }); return; }
     // every other link or button on the page (registration button, privacy, accessibility...)
     var el = e.target.closest("a[href], button");
     if (el) gtag("event", "button_click", { button_text: (el.textContent || "").trim().slice(0, 60), link_url: el.href || "", page: location.pathname });
