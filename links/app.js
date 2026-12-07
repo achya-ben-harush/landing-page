@@ -18,7 +18,8 @@
   var meta = document.querySelector('meta[name="reg-open-for"]');
   if (!meta) return;
   var params = new URLSearchParams(location.search);
-  var source = (params.get("utm_source") || "").toLowerCase();
+  // "direct" = came without a network tag: typed the address, Google, /links (Itai, 7.12.2026)
+  var source = (params.get("utm_source") || "direct").toLowerCase();
   if (meta.content.split(",").indexOf(source) < 0) return;
   [].forEach.call(document.querySelectorAll("[data-reg]"), function (el) { el.hidden = el.getAttribute("data-reg") !== "open"; });
   var cta = document.querySelector(".cta");
