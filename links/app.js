@@ -1,3 +1,28 @@
+// Runs first. ?c=<post> (from a short link like /ig?c=story-dec7) becomes utm_content, so Google Analytics and
+// Fireberry know which post or story brought the visitor. ?internal=1 marks this device as the team's own
+// (Google Analytics filters it out); ?internal=0 removes the mark. Both are then cleaned from the address bar.
+(function () {
+  "use strict";
+  var p = new URLSearchParams(location.search), changed = false;
+  var c = p.get("c");
+  if (c !== null) {
+    if (!p.get("utm_content") && /^[A-Za-z0-9_-]{1,40}$/.test(c)) p.set("utm_content", c);
+    p.delete("c");
+    changed = true;
+  }
+  var i = p.get("internal");
+  if (i !== null) {
+    try { if (i === "1") localStorage.setItem("ga-internal", "1"); else localStorage.removeItem("ga-internal"); } catch (e) {}
+    p.delete("internal");
+    changed = true;
+  }
+  if (changed && history.replaceState) {
+    var q = p.toString();
+    history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+  }
+})();
+function isInternal() { try { return localStorage.getItem("ga-internal") === "1"; } catch (e) { return false; } }
+
 // Links between the home page and /tools (data-keep) carry the ?utm_... tags along, so someone who came from
 // a network that is open for registration still sees "open" when they come back from the games page.
 (function () {
@@ -22,15 +47,17 @@
   var source = (params.get("utm_source") || "direct").toLowerCase();
   if (meta.content.split(",").indexOf(source) < 0) return;
   [].forEach.call(document.querySelectorAll("[data-reg]"), function (el) { el.hidden = el.getAttribute("data-reg") !== "open"; });
-  var cta = document.querySelector(".cta");
-  if (cta) {
+  [].forEach.call(document.querySelectorAll(".cta"), function (cta) {
     var url = new URL(cta.href);
     params.forEach(function (v, k) { if (/^utm_/.test(k)) url.searchParams.set(k, v); });
+    if (isInternal()) url.searchParams.set("internal", "1"); // so the Fireberry page marks the team's device too
     cta.href = url.toString();
-  }
+  });
 })();
 
-// Google Analytics, only after the visitor agrees (no Google request before that).
+// Google Analytics: basic measurement runs from the first visit (Itai's decision, 7.12.2026), with a notice and a
+// one-tap "don't agree" that stops it and deletes Google's cookies. Advertising features (Google signals,
+// ad personalization) stay OFF here: they are allowed only after an explicit yes.
 (function () {
   "use strict";
   var meta = document.querySelector('meta[name="ga-id"]');
@@ -49,11 +76,22 @@
     loaded = true;
     gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
     gtag("js", new Date());
-    gtag("config", ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var conf = { allow_google_signals: false, allow_ad_personalization_signals: false };
+    if (isInternal()) conf.traffic_type = "internal"; // the team's own visits: hidden by the "Internal Traffic" data filter in GA
+    gtag("config", ID, conf);
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ID);
     document.head.appendChild(s);
+    // Microsoft Clarity: heatmaps and recordings with all text masked (Strict in the Clarity project)
+    var cm = document.querySelector('meta[name="clarity-id"]');
+    if (cm && !isInternal()) {
+      window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+      var cs = document.createElement("script");
+      cs.async = true;
+      cs.src = "https://www.clarity.ms/tag/" + encodeURIComponent(cm.content);
+      document.head.appendChild(cs);
+    }
   }
 
   // remove Google's cookies when someone takes their consent back
@@ -61,7 +99,7 @@
     var host = location.hostname.split(".");
     document.cookie.split(";").forEach(function (c) {
       var name = c.split("=")[0].trim();
-      if (name.indexOf("_ga") !== 0) return;
+      if (name.indexOf("_ga") !== 0 && name !== "_clck" && name !== "_clsk") return;
       for (var i = 0; i < host.length - 1; i++) {
         var d = host.slice(i).join(".");
         document.cookie = name + "=; Max-Age=0; path=/; domain=." + d;
@@ -75,7 +113,7 @@
     write({ analytics: yes, date: new Date().toISOString() });
     banner.hidden = true;
     if (yes) load();
-    else if (before && before.analytics) { clearGa(); location.reload(); }
+    else if (loaded || (before && before.analytics)) { clearGa(); location.reload(); } // stop right away: reload without Google
   }
 
   document.addEventListener("click", function (e) {
@@ -87,7 +125,7 @@
       else if (a === "open") { banner.hidden = false; banner.querySelector("button").focus(); }
       return;
     }
-    if (!loaded) return; // nothing is measured without consent
+    if (!loaded) return; // nothing is measured after a "don't agree"
     // which network people tap
     var link = e.target.closest("a.link[data-net]");
     if (link) { gtag("event", "network_click", { network: link.getAttribute("data-net"), link_url: link.href }); return; }
@@ -111,8 +149,8 @@
   }, { passive: true });
 
   var c = read();
-  if (c && c.analytics) load();
-  else if (!c) banner.hidden = false;
+  if (!c || c.analytics) load(); // measured unless the visitor said no
+  if (!c) banner.hidden = false; // the notice shows until they tap one of its buttons
 })();
 
 (function () {
