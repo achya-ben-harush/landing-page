@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="/links/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>קישור לפוסט | כלי פנימי</title>
+<link rel="icon" href="favicon.ico">
+<style>
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url(fonts/heebo-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url(fonts/heebo-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url(fonts/heebo-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url(fonts/heebo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Secular One";font-display:swap;src:url(fonts/secular-one-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{--blue:#0A5BDB;--deep:#072132;--ink:#000711;--sky:#9CC4FF;--line:rgba(255,255,255,.28)}
+*{box-sizing:border-box}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;color:#fff;font:400 1.0625rem/1.55 Heebo,system-ui,sans-serif;background:radial-gradient(130% 90% at 85% 0,var(--blue) 0,#0F59A4 32%,var(--deep) 72%,var(--ink) 100%) fixed}
+main{max-width:34rem;margin:0 auto;padding:32px 20px 48px}
+h1{font:400 clamp(1.7rem,6vw,2.2rem)/1.15 "Secular One",Heebo,sans-serif;margin:0 0 8px}
+.lead{margin:0 0 28px;color:#E8F0FC}
+fieldset{border:0;padding:0;margin:0 0 24px}
+legend,label.title{display:block;font-weight:700;margin-bottom:10px;font-size:1.05rem}
+.nets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nets input{position:absolute;opacity:0;pointer-events:none}
+.nets label{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px;border:2px solid var(--line);border-radius:14px;background:rgba(10,91,219,.28);font-weight:700;cursor:pointer;text-align:center}
+.nets input:checked+label{background:#fff;color:var(--deep);border-color:#fff}
+.nets input:focus-visible+label{outline:3px solid #fff;outline-offset:3px}
+input[type=text]{width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(0,7,17,.45);color:#fff;font:inherit}
+input[type=text]:focus{outline:3px solid #fff;outline-offset:2px}
+.hint{margin:8px 0 0;font-size:.95rem;color:var(--sky)}
+.result{margin-top:28px;padding:18px;border-radius:18px;background:rgba(0,7,17,.55);border:2px solid var(--line)}
+.result[hidden]{display:none}
+.url{direction:ltr;text-align:left;font:700 1.05rem/1.4 ui-monospace,Consolas,monospace;word-break:break-all;margin:0 0 14px;user-select:all}
+.tag{margin:0 0 14px;color:#E8F0FC;font-size:.95rem}
+.tag b{display:block;direction:ltr;text-align:right;font-family:ui-monospace,Consolas,monospace;margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{min-height:50px;padding:10px 20px;border:0;border-radius:14px;font:700 1.05rem Heebo,sans-serif;cursor:pointer}
+.copy{background:#fff;color:var(--deep);flex:1}
+.again{background:transparent;color:#fff;border:2px solid var(--line)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.done{margin:12px 0 0;font-weight:700;min-height:1.6em}
+.how{margin-top:36px;font-size:.95rem;color:#E8F0FC}
+.how h2{font-size:1.05rem;margin:0 0 6px}
+.how ol{margin:0;padding-inline-start:1.2rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>קישור לפוסט חדש</h1>
+  <p class="lead">בוחרים רשת, כותבים שם קצר לפוסט, ומעתיקים את הקישור. כל ליד שיגיע דרך הקישור יופיע בפיירברי עם שם הפוסט.</p>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>1. באיזו רשת הפוסט?</legend>
+      <div class="nets">
+        <input type="radio" name="net" id="n-ig" value="ig" checked><label for="n-ig">אינסטגרם</label>
+        <input type="radio" name="net" id="n-tt" value="tt"><label for="n-tt">טיקטוק</label>
+        <input type="radio" name="net" id="n-yt" value="yt"><label for="n-yt">יוטיוב</label>
+        <input type="radio" name="net" id="n-wa" value="wa"><label for="n-wa">וואטסאפ</label>
+        <input type="radio" name="net" id="n-fb" value="fb"><label for="n-fb">פייסבוק</label>
+        <input type="radio" name="net" id="n-th" value="th"><label for="n-th">Threads</label>
+      </div>
+    </fieldset>
+
+    <label class="title" for="name">2. שם קצר לפוסט</label>
+    <input type="text" id="name" autocomplete="off" placeholder="למשל: ריל עמידת ידיים" maxlength="60">
+    <p class="hint">אפשר לכתוב בעברית. הקישור יתרגם לאותיות באנגלית ויוסיף את התאריך של היום.</p>
+  </form>
+
+  <section class="result" id="res" hidden aria-live="polite">
+    <p class="url" id="url"></p>
+    <p class="tag">בפיירברי זה יופיע בשדה "פוסט מקור" בתור: <b id="tag"></b></p>
+    <div class="row">
+      <button type="button" class="copy" id="copy">העתקת הקישור</button>
+      <button type="button" class="again" id="again">פוסט נוסף</button>
+    </div>
+    <p class="done" id="done" role="status"></p>
+  </section>
+
+  <div class="how">
+    <h2>איך משתמשים בקישור?</h2>
+    <ol>
+      <li>מדביקים אותו בתיאור של הפוסט, בסטורי (מדבקת קישור) או בהודעה.</li>
+      <li>לכל פוסט קישור משלו, כדי שנדע איזה פוסט הביא כל ליד.</li>
+      <li>אם כתבתם שם שכבר השתמשתם בו, זה בסדר. התאריך מבדיל ביניהם.</li>
+    </ol>
+  </div>
+</main>
+<script src="postlink.js" defer></script>
+</body>
+</html>
